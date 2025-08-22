@@ -1,215 +1,270 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>我的个人主页</title>
+  <title>Zhexuan Ye - Personal Website</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- html2pdf.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script>
-    // 语言包
+    // 多语言字典
     const translations = {
-      zh: {
-        nav: ["关于我", "技能", "作品", "联系我"],
-        heroTitle: "你好，我是 你的名字",
-        heroSubtitle: "一名前端 / 后端 / 全栈开发者，专注于 Web 应用和软件工程",
-        heroBtn: "联系我",
-        aboutTitle: "关于我",
-        aboutText: "我是一名软件工程师，对后端开发和分布式系统有浓厚兴趣。喜欢学习新技术并应用到实际项目中。目前正在寻找一份软件工程师相关职位，希望能够在团队中发挥价值。",
-        skillsTitle: "技能",
-        projectsTitle: "作品",
-        projectA: "项目名称 A",
-        projectB: "项目名称 B",
-        contactTitle: "联系我",
-        contactText: "如果你对我的简历感兴趣，请随时联系我：",
-        pdfBtn: "导出 PDF 简历",
-        footer: "© 2025 你的名字. 保留所有权利。"
-      },
       en: {
-        nav: ["About", "Skills", "Projects", "Contact"],
-        heroTitle: "Hi, I'm Your Name",
-        heroSubtitle: "A frontend / backend / full-stack developer specializing in web applications and software engineering",
-        heroBtn: "Contact Me",
-        aboutTitle: "About Me",
-        aboutText: "I am a software engineer passionate about backend development and distributed systems. I enjoy learning new technologies and applying them to real-world projects. I am currently seeking a software engineering position where I can contribute to a team.",
-        skillsTitle: "Skills",
-        projectsTitle: "Projects",
-        projectA: "Project A",
-        projectB: "Project B",
+        about: "About Me",
+        skills: "Skills",
+        experience: "Experience",
+        education: "Education",
+        contact: "Contact",
+        heroTitle: "Hi, I'm Zhexuan Ye",
+        heroDesc: "A Full Stack / Backend Developer passionate about distributed systems and AI applications. Currently studying at CMU.",
+        aboutText: "I am a software engineer with experience in backend and full-stack development, familiar with distributed systems and large-scale AI applications. I have conducted research in NLP and knowledge graphs and completed internships in financial services, aviation software, LLM applications, and compiler development. I am currently seeking a software engineering role where I can contribute to an innovative team.",
+        skillsLang: "Programming Languages",
+        skillsStack: "Tech Stack",
+        expTitle: "Work Experience",
+        eduTitle: "Education",
         contactTitle: "Contact Me",
-        contactText: "If you're interested in my profile, feel free to reach out:",
-        pdfBtn: "Export PDF Resume",
-        footer: "© 2025 Your Name. All rights reserved."
+        email: "📧 Email",
+        linkedin: "💼 LinkedIn",
+        github: "🐙 GitHub",
+        exportBtn: "Export PDF Resume",
+        footer: "© 2025 Zhexuan Ye. All rights reserved."
+      },
+      zh: {
+        about: "关于我",
+        skills: "技能",
+        experience: "经历",
+        education: "教育",
+        contact: "联系我",
+        heroTitle: "你好，我是 叶哲轩",
+        heroDesc: "一名全栈 / 后端开发者，专注于分布式系统与 AI 应用，目前就读于 CMU。",
+        aboutText: "我是一名软件工程师，拥有后端和全栈开发经验，熟悉分布式系统和大规模 AI 模型的应用。在校期间参与 NLP 和知识图谱相关研究，实习经历涉及金融服务、航空软件、LLM 应用和编译器开发。目前正在寻找一份软件工程师相关职位，希望能在创新型团队中发挥价值。",
+        skillsLang: "编程语言",
+        skillsStack: "技术栈",
+        expTitle: "工作经历",
+        eduTitle: "教育经历",
+        contactTitle: "联系我",
+        email: "📧 邮箱",
+        linkedin: "💼 领英",
+        github: "🐙 GitHub",
+        exportBtn: "导出 PDF 简历",
+        footer: "© 2025 叶哲轩. 保留所有权利。"
       }
     };
 
-    function switchLang(lang) {
-      const t = translations[lang];
-      document.querySelectorAll("[data-nav]").forEach((el, i) => el.textContent = t.nav[i]);
-      document.getElementById("heroTitle").textContent = t.heroTitle;
-      document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
-      document.getElementById("heroBtn").textContent = t.heroBtn;
-      document.getElementById("aboutTitle").textContent = t.aboutTitle;
-      document.getElementById("aboutText").textContent = t.aboutText;
-      document.getElementById("skillsTitle").textContent = t.skillsTitle;
-      document.getElementById("projectsTitle").textContent = t.projectsTitle;
-      document.getElementById("projectA").textContent = t.projectA;
-      document.getElementById("projectB").textContent = t.projectB;
-      document.getElementById("contactTitle").textContent = t.contactTitle;
-      document.getElementById("contactText").textContent = t.contactText;
-      document.getElementById("pdfBtn").textContent = t.pdfBtn;
-      document.getElementById("footer").textContent = t.footer;
+    let currentLang = "en"; // 默认英文
+
+    function switchLang() {
+      currentLang = currentLang === "en" ? "zh" : "en";
+      const t = translations[currentLang];
+      document.getElementById("aboutNav").innerText = t.about;
+      document.getElementById("skillsNav").innerText = t.skills;
+      document.getElementById("expNav").innerText = t.experience;
+      document.getElementById("eduNav").innerText = t.education;
+      document.getElementById("contactNav").innerText = t.contact;
+      document.getElementById("heroTitle").innerText = t.heroTitle;
+      document.getElementById("heroDesc").innerText = t.heroDesc;
+      document.getElementById("aboutTitle").innerText = t.about;
+      document.getElementById("aboutText").innerText = t.aboutText;
+      document.getElementById("skillsTitle").innerText = t.skills;
+      document.getElementById("skillsLang").innerText = t.skillsLang;
+      document.getElementById("skillsStack").innerText = t.skillsStack;
+      document.getElementById("expTitle").innerText = t.expTitle;
+      document.getElementById("eduTitle").innerText = t.eduTitle;
+      document.getElementById("contactTitle").innerText = t.contactTitle;
+      document.getElementById("emailLabel").innerText = t.email;
+      document.getElementById("linkedinLabel").innerText = t.linkedin;
+      document.getElementById("githubLabel").innerText = t.github;
+      document.getElementById("exportBtn").innerText = t.exportBtn;
+      document.getElementById("footer").innerText = t.footer;
     }
 
     // 导出 PDF
     function exportPDF() {
       const element = document.getElementById("resumeContent");
       const opt = {
-        margin:       0.5,
-        filename:     'resume.pdf',
-        image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  { scale: 2 },
-        jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+        margin: 0.5,
+        filename: 'YeZhexuan_Resume.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
       };
       html2pdf().set(opt).from(element).save();
     }
+
+    window.onload = () => switchLang(); // 页面加载默认英文
   </script>
 </head>
 <body class="bg-gray-100 text-gray-800 font-sans">
   <!-- Header -->
   <header class="bg-white shadow p-6">
     <div class="max-w-5xl mx-auto flex items-center justify-between">
-      <h1 class="text-2xl font-bold">你的名字 / Your Name</h1>
+      <h1 class="text-2xl font-bold">Zhexuan Ye</h1>
       <nav class="space-x-6">
-        <a href="#about" data-nav class="hover:text-blue-500">关于我</a>
-        <a href="#skills" data-nav class="hover:text-blue-500">技能</a>
-        <a href="#projects" data-nav class="hover:text-blue-500">作品</a>
-        <a href="#contact" data-nav class="hover:text-blue-500">联系我</a>
+        <a id="aboutNav" href="#about" class="hover:text-blue-500"></a>
+        <a id="skillsNav" href="#skills" class="hover:text-blue-500"></a>
+        <a id="expNav" href="#experience" class="hover:text-blue-500"></a>
+        <a id="eduNav" href="#education" class="hover:text-blue-500"></a>
+        <a id="contactNav" href="#contact" class="hover:text-blue-500"></a>
       </nav>
-      <div class="space-x-2">
-        <button onclick="switchLang('zh')" class="px-3 py-1 border rounded">中文</button>
-        <button onclick="switchLang('en')" class="px-3 py-1 border rounded">EN</button>
-      </div>
+      <button onclick="switchLang()" class="ml-6 px-3 py-1 bg-blue-600 text-white rounded">EN/中</button>
     </div>
   </header>
 
   <!-- 内容区域（用于导出 PDF） -->
   <div id="resumeContent">
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-20">
       <div class="max-w-5xl mx-auto text-center">
-        <img src="你的头像.jpg" alt="头像" class="mx-auto rounded-full w-32 h-32 mb-6 shadow-lg">
-        <h2 id="heroTitle" class="text-4xl font-bold mb-4">你好，我是 你的名字</h2>
-        <p id="heroSubtitle" class="text-lg">一名前端 / 后端 / 全栈开发者，专注于 Web 应用和软件工程</p>
-        <a href="#contact" id="heroBtn" class="mt-6 inline-block bg-white text-blue-600 px-6 py-3 rounded-full font-medium shadow hover:bg-gray-100">
-          联系我
-        </a>
+        <img src="avatar.jpg" alt="avatar" class="mx-auto rounded-full w-32 h-32 mb-6 shadow-lg">
+        <h2 id="heroTitle" class="text-4xl font-bold mb-4"></h2>
+        <p id="heroDesc" class="text-lg"></p>
       </div>
     </section>
 
     <!-- About -->
     <section id="about" class="max-w-5xl mx-auto py-16 px-6">
-      <h3 id="aboutTitle" class="text-3xl font-bold mb-6">关于我</h3>
-      <p id="aboutText" class="leading-relaxed text-gray-700">
-        我是一名软件工程师，对后端开发和分布式系统有浓厚兴趣。喜欢学习新技术并应用到实际项目中。
-      </p>
+      <h3 id="aboutTitle" class="text-3xl font-bold mb-6"></h3>
+      <p id="aboutText" class="leading-relaxed text-gray-700"></p>
     </section>
 
     <!-- Skills -->
     <section id="skills" class="bg-white py-16 px-6">
       <div class="max-w-5xl mx-auto">
-        <h3 id="skillsTitle" class="text-3xl font-bold mb-6">技能</h3>
-        <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          <li class="bg-gray-100 p-4 rounded shadow text-center">Java</li>
-          <li class="bg-gray-100 p-4 rounded shadow text-center">Spring Boot</li>
-          <li class="bg-gray-100 p-4 rounded shadow text-center">MySQL</li>
-          <li class="bg-gray-100 p-4 rounded shadow text-center">React</li>
-          <li class="bg-gray-100 p-4 rounded shadow text-center">Node.js</li>
-          <li class="bg-gray-100 p-4 rounded shadow text-center">Docker</li>
-          <li class="bg-gray-100 p-4 rounded shadow text-center">Git</li>
-          <li class="bg-gray-100 p-4 rounded shadow text-center">Linux</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects" class="max-w-5xl mx-auto py-16 px-6">
-      <h3 id="projectsTitle" class="text-3xl font-bold mb-6">作品</h3>
-      <div class="grid md:grid-cols-2 gap-8">
-        <div class="bg-white p-6 rounded-lg shadow">
-          <h4 id="projectA" class="text-xl font-semibold mb-2">项目名称 A</h4>
-          <p class="text-gray-700 mb-3">项目简介，技术栈，解决的问题和亮点。</p>
-          <a href="#" class="text-blue-600 hover:underline">查看项目</a>
-        </div>
-        <div class="bg-white p-6 rounded-lg shadow">
-          <h4 id="projectB" class="text-xl font-semibold mb-2">项目名称 B</h4>
-          <p class="text-gray-700 mb-3">项目简介，技术栈，解决的问题和亮点。</p>
-          <a href="#" class="text-blue-600 hover:underline">查看项目</a>
-        </div>
+        <h3 id="skillsTitle" class="text-3xl font-bold mb-6"></h3>
+        <h4 id="skillsLang" class="text-xl font-semibold mb-3"></h4>
+        <p class="mb-6">Java | C++ | JavaScript | SQL | Python | C | HTML | Verilog | GoLang | Swift | Objective-C | Kotlin | Git</p>
+        <h4 id="skillsStack" class="text-xl font-semibold mb-3"></h4>
+        <p>React.js | Angular.js | Vue.js | Java Spring Boot | AWS | Linux | MySQL | MongoDB | Firebase | Docker</p>
       </div>
     </section>
 
     <!-- Experience -->
-    <section id="experience" class="max-w-5xl mx-auto py-16 px-6">
-    <h3 class="text-3xl font-bold mb-12 text-center">工作经历</h3>
-    <div class="relative border-l-2 border-blue-500">
-        
-        <!-- Timeline Item -->
-        <div class="mb-10 ml-6">
-        <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-2 border border-white"></div>
-        <time class="block mb-1 text-sm text-gray-500">2022 - 至今</time>
-        <h4 class="text-xl font-semibold">后端开发工程师 - 某互联网公司</h4>
-        <p class="mt-2 text-gray-700">负责微服务架构的后端开发，参与分布式系统优化和接口设计，提升系统性能 30%。</p>
-        </div>
+<section id="experience" class="max-w-5xl mx-auto py-16 px-6">
+  <h3 class="text-3xl font-bold mb-12 text-center" data-en="Experience" data-zh="工作经历">Experience</h3>
+  <div class="relative border-l-2 border-blue-500">
 
-        <div class="mb-10 ml-6">
-        <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-2 border border-white"></div>
-        <time class="block mb-1 text-sm text-gray-500">2020 - 2022</time>
-        <h4 class="text-xl font-semibold">全栈开发实习生 - 某创业公司</h4>
-        <p class="mt-2 text-gray-700">独立完成公司官网开发，使用 React + Spring Boot，支持日均 5k 用户访问。</p>
-        </div>
+    <!-- Innovation AI -->
+    <div class="mb-10 ml-6">
+      <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-2 border border-white"></div>
+      <time class="block mb-1 text-sm text-gray-500">Jul 2025 – Present</time>
+      <h4 class="text-xl font-semibold" data-en="Backend/Full Stack Software Engineer Intern - Innovation AI, San Jose" 
+          data-zh="后端/全栈软件工程师实习生 - Innovation AI，美国圣何塞">
+        Backend/Full Stack Software Engineer Intern - Innovation AI, San Jose
+      </h4>
+      <ul class="list-disc ml-5 mt-2 text-gray-700">
+        <li data-en="Developed and deployed a web-based C# compiler using Spring Boot, PostgreSQL, and Vue.js."
+            data-zh="使用 Spring Boot、PostgreSQL、Vue.js 开发并部署在线 C# 编译器。"></li>
+        <li data-en="Implemented runtime sandbox and API security checks to enhance execution safety."
+            data-zh="实现运行时沙箱与 API 安全校验，提升代码执行安全性。"></li>
+        <li data-en="Improved frontend UX by optimizing Vue.js components and router transitions."
+            data-zh="优化 Vue.js 组件与路由交互，提升前端用户体验。"></li>
+      </ul>
     </div>
-    </section>
+
+    <!-- American Airlines -->
+    <div class="mb-10 ml-6">
+      <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-2 border border-white"></div>
+      <time class="block mb-1 text-sm text-gray-500">Jun 2024 – Aug 2024</time>
+      <h4 class="text-xl font-semibold" data-en="Software Engineer Intern - American Airlines, Dallas" 
+          data-zh="软件工程师实习生 - 美国航空公司，美国达拉斯">
+        Software Engineer Intern - American Airlines, Dallas
+      </h4>
+      <ul class="list-disc ml-5 mt-2 text-gray-700">
+        <li data-en="Designed and developed a real-time flight data monitoring dashboard with Angular + Spring Boot."
+            data-zh="使用 Angular + Spring Boot 设计并开发实时航班数据监控系统。"></li>
+        <li data-en="Implemented REST APIs to fetch and process large-scale aviation telemetry."
+            data-zh="开发 REST API 以处理大规模航空遥测数据。"></li>
+        <li data-en="Built alerting system for critical flight anomalies, reducing response time by 30%."
+            data-zh="构建关键航班异常报警系统，将响应时间缩短 30%。"></li>
+      </ul>
+    </div>
+
+    <!-- HSBC -->
+    <div class="mb-10 ml-6">
+      <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-2 border border-white"></div>
+      <time class="block mb-1 text-sm text-gray-500">May 2023 – Aug 2023</time>
+      <h4 class="text-xl font-semibold" data-en="Quantitative Developer Intern - HSBC, Shanghai" 
+          data-zh="量化开发实习生 - 汇丰银行，中国上海">
+        Quantitative Developer Intern - HSBC, Shanghai
+      </h4>
+      <ul class="list-disc ml-5 mt-2 text-gray-700">
+        <li data-en="Built automated backtesting platform for equity trading strategies with Python + Pandas."
+            data-zh="使用 Python + Pandas 搭建股票策略回测平台。"></li>
+        <li data-en="Implemented real-time trade signal analysis and visualization tools."
+            data-zh="实现实时交易信号分析与可视化工具。"></li>
+        <li data-en="Optimized performance by reducing simulation runtime by 40%."
+            data-zh="优化系统性能，将模拟运行时间缩短 40%。"></li>
+      </ul>
+    </div>
+
+    <!-- Research Assistant -->
+    <div class="mb-10 ml-6">
+      <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-2 border border-white"></div>
+      <time class="block mb-1 text-sm text-gray-500">Sep 2022 – May 2023</time>
+      <h4 class="text-xl font-semibold" data-en="Research Assistant (NLP / Knowledge Graphs) - Shanghai Jiao Tong University"
+          data-zh="研究助理（NLP / 知识图谱）- 上海交通大学">
+        Research Assistant (NLP / Knowledge Graphs) - Shanghai Jiao Tong University
+      </h4>
+      <ul class="list-disc ml-5 mt-2 text-gray-700">
+        <li data-en="Conducted research on natural language processing and knowledge graph embeddings."
+            data-zh="从事自然语言处理与知识图谱嵌入的研究。"></li>
+        <li data-en="Published a paper on entity-relation extraction applied to financial texts."
+            data-zh="发表一篇关于金融文本实体关系抽取的论文。"></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
     <!-- Education -->
     <section id="education" class="bg-white py-16 px-6">
-    <div class="max-w-5xl mx-auto">
-        <h3 class="text-3xl font-bold mb-12 text-center">教育经历</h3>
+      <div class="max-w-5xl mx-auto">
+        <h3 class="text-3xl font-bold mb-12 text-center" data-en="Education" data-zh="教育经历">Education</h3>
         <div class="relative border-l-2 border-indigo-500">
-        
-        <!-- Timeline Item -->
-        <div class="mb-10 ml-6">
+
+          <!-- CMU -->
+          <div class="mb-10 ml-6">
             <div class="absolute w-4 h-4 bg-indigo-500 rounded-full -left-2 border border-white"></div>
-            <time class="block mb-1 text-sm text-gray-500">2016 - 2020</time>
-            <h4 class="text-xl font-semibold">某某大学 - 计算机科学与技术 本科</h4>
-            <p class="mt-2 text-gray-700">主修数据结构、操作系统、软件工程等课程，多次获得奖学金。</p>
+            <time class="block mb-1 text-sm text-gray-500">Aug 2025 – Dec 2026</time>
+            <h4 class="text-xl font-semibold" data-en="Carnegie Mellon University - Master of Information Systems Management" 
+                data-zh="卡内基梅隆大学 - 信息系统管理硕士">
+              Carnegie Mellon University - Master of Information Systems Management
+            </h4>
+            <p class="mt-2 text-gray-700" data-en="Specialized in software engineering, distributed systems, and AI applications."
+              data-zh="专注于软件工程、分布式系统与人工智能应用。"></p>
+          </div>
+
+          <!-- Tongji University -->
+          <div class="mb-10 ml-6">
+            <div class="absolute w-4 h-4 bg-indigo-500 rounded-full -left-2 border border-white"></div>
+            <time class="block mb-1 text-sm text-gray-500">Sep 2021 – Jun 2025</time>
+            <h4 class="text-xl font-semibold" data-en="Shanghai Tongji University - Bachelor of Engineering in Computer Science"
+                data-zh="上海同济大学 - 工学学士（计算机科学）">
+              Shanghai Tongji University - Bachelor of Engineering in Computer Science
+            </h4>
+            <p class="mt-2 text-gray-700" data-en="Coursework included Operating Systems, Database Systems, Algorithms, and Compiler Design."
+              data-zh="主修课程包括操作系统、数据库系统、算法与编译原理。"></p>
+          </div>
         </div>
-        </div>
-    </div>
+      </div>
     </section>
+
 
     <!-- Contact -->
     <section id="contact" class="bg-gray-900 text-white py-16 px-6">
       <div class="max-w-5xl mx-auto text-center">
-        <h3 id="contactTitle" class="text-3xl font-bold mb-6">联系我</h3>
-        <p id="contactText" class="mb-4">如果你对我的简历感兴趣，请随时联系我：</p>
-        <p class="mb-2">📧 邮箱：<a href="mailto:your.email@example.com" class="underline">your.email@example.com</a></p>
-        <p class="mb-2">💼 LinkedIn：<a href="#" class="underline">linkedin.com/in/你的ID</a></p>
-        <p class="mb-2">🐙 GitHub：<a href="#" class="underline">github.com/你的ID</a></p>
+        <h3 id="contactTitle" class="text-3xl font-bold mb-6"></h3>
+        <p class="mb-2"><span id="emailLabel"></span>：<a href="mailto:your.email@example.com" class="underline">your.email@example.com</a></p>
+        <p class="mb-2"><span id="linkedinLabel"></span>：<a href="https://www.linkedin.com/in/taylor-ye-17b65937a" class="underline">linkedin.com/in/taylor-ye-17b65937a</a></p>
+        <p class="mb-2"><span id="githubLabel"></span>：<a href="https://github.com/LebrontoJ" class="underline">github.com/LebrontoJ</a></p>
       </div>
     </section>
   </div>
 
-  <!-- 导出 PDF 按钮 -->
+  <!-- Export PDF -->
   <div class="text-center my-6">
-    <button id="pdfBtn" onclick="exportPDF()" class="px-6 py-3 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700">
-      导出 PDF 简历
-    </button>
+    <button id="exportBtn" onclick="exportPDF()" class="px-6 py-3 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700"></button>
   </div>
 
-  <footer class="bg-gray-800 text-gray-400 text-center py-6 text-sm">
-    <span id="footer">© 2025 你的名字. 保留所有权利。</span>
-  </footer>
+  <footer class="bg-gray-800 text-gray-400 text-center py-6 text-sm" id="footer"></footer>
 </body>
 </html>
