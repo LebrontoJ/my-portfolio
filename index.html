@@ -16,7 +16,7 @@
         education: "Education",
         contact: "Contact",
         heroTitle: "Hi, I'm Zhexuan Ye",
-        heroDesc: "A Full Stack / Backend Developer passionate about distributed systems and AI applications. Currently studying at CMU.",
+        heroDesc: "A Full Stack / Backend Developer passionate about software development and AI applications. Currently studying at CMU.",
         aboutText: "I am a software engineer with experience in backend and full-stack development, familiar with distributed systems and large-scale AI applications. I have conducted research in NLP and knowledge graphs and completed internships in financial services, aviation software, LLM applications, and compiler development. I am currently seeking a software engineering role where I can contribute to an innovative team.",
         skillsLang: "Programming Languages",
         skillsStack: "Tech Stack",
@@ -36,7 +36,7 @@
         education: "教育",
         contact: "联系我",
         heroTitle: "你好，我是 叶哲轩",
-        heroDesc: "一名全栈 / 后端开发者，专注于分布式系统与 AI 应用，目前就读于 CMU。",
+        heroDesc: "一名全栈 / 后端开发者，专注于软件开发与 AI 应用，目前就读于卡耐基梅隆大学。",
         aboutText: "我是一名软件工程师，拥有后端和全栈开发经验，熟悉分布式系统和大规模 AI 模型的应用。在校期间参与 NLP 和知识图谱相关研究，实习经历涉及金融服务、航空软件、LLM 应用和编译器开发。目前正在寻找一份软件工程师相关职位，希望能在创新型团队中发挥价值。",
         skillsLang: "编程语言",
         skillsStack: "技术栈",
@@ -106,7 +106,7 @@
         <a id="eduNav" href="#education" class="hover:text-blue-500"></a>
         <a id="contactNav" href="#contact" class="hover:text-blue-500"></a>
       </nav>
-      <button onclick="switchLang()" class="ml-6 px-3 py-1 bg-blue-600 text-white rounded">EN/中</button>
+      <button onclick="switchLang()" class="ml-6 px-3 py-1 bg-blue-600 text-white rounded">English/中文</button>
     </div>
   </header>
 
@@ -115,7 +115,13 @@
     <!-- Hero -->
     <section class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-20">
       <div class="max-w-5xl mx-auto text-center">
-        <img src="avatar.jpg" alt="avatar" class="mx-auto rounded-full w-32 h-32 mb-6 shadow-lg">
+        <!-- 响应式头像容器 -->
+        <div class="mx-auto mb-6 w-64 h-96 sm:w-48 sm:h-72 overflow-hidden rounded-2xl shadow-lg">
+          <img src="avatar.jpg" 
+              alt="Profile photo" 
+              class="w-full h-full object-cover object-center">
+        </div>
+
         <h2 id="heroTitle" class="text-4xl font-bold mb-4"></h2>
         <p id="heroDesc" class="text-lg"></p>
       </div>
@@ -132,122 +138,117 @@
       <div class="max-w-5xl mx-auto">
         <h3 id="skillsTitle" class="text-3xl font-bold mb-6"></h3>
         <h4 id="skillsLang" class="text-xl font-semibold mb-3"></h4>
-        <p class="mb-6">Java | C++ | JavaScript | SQL | Python | C | HTML | Verilog | GoLang | Swift | Objective-C | Kotlin | Git</p>
+        <p class="mb-6">
+          Java | C++ | JavaScript | SQL | Python | C | HTML | Verilog | GoLang | Swift | Objective-C | Kotlin | Git
+        </p>
         <h4 id="skillsStack" class="text-xl font-semibold mb-3"></h4>
-        <p>React.js | Angular.js | Vue.js | Java Spring Boot | AWS | Linux | MySQL | MongoDB | Firebase | Docker</p>
+        <p>
+          React.js | Angular.js | Vue.js | Java Spring Boot | AWS | Linux | MySQL | MongoDB | Firebase | Docker
+        </p>
       </div>
     </section>
 
+
     <!-- Experience -->
-<section id="experience" class="max-w-5xl mx-auto py-16 px-6">
-  <h3 class="text-3xl font-bold mb-12 text-center" data-en="Experience" data-zh="工作经历">Experience</h3>
-  <div class="relative border-l-2 border-blue-500">
+    <section id="experience" class="max-w-5xl mx-auto py-16 px-6">
+      <h3 id="expTitle" class="text-3xl font-bold mb-12 text-center"></h3>
+      <div class="relative border-l-2 border-blue-500">
 
-    <!-- Innovation AI -->
-    <div class="mb-10 ml-6">
-      <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-2 border border-white"></div>
-      <time class="block mb-1 text-sm text-gray-500">Jul 2025 – Present</time>
-      <h4 class="text-xl font-semibold" data-en="Backend/Full Stack Software Engineer Intern - Innovation AI, San Jose" 
-          data-zh="后端/全栈软件工程师实习生 - Innovation AI，美国圣何塞">
-        Backend/Full Stack Software Engineer Intern - Innovation AI, San Jose
-      </h4>
-      <ul class="list-disc ml-5 mt-2 text-gray-700">
-        <li data-en="Developed and deployed a web-based C# compiler using Spring Boot, PostgreSQL, and Vue.js."
-            data-zh="使用 Spring Boot、PostgreSQL、Vue.js 开发并部署在线 C# 编译器。"></li>
-        <li data-en="Implemented runtime sandbox and API security checks to enhance execution safety."
-            data-zh="实现运行时沙箱与 API 安全校验，提升代码执行安全性。"></li>
-        <li data-en="Improved frontend UX by optimizing Vue.js components and router transitions."
-            data-zh="优化 Vue.js 组件与路由交互，提升前端用户体验。"></li>
-      </ul>
-    </div>
+        <!-- Innovation AI -->
+        <div class="mb-10 ml-6">
+          <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-2 border border-white"></div>
+          <div class="flex justify-between items-center">
+            <h4 class="text-xl font-semibold">Innovation AI, San Jose, CA</h4>
+            <span class="text-sm text-gray-500">Jul 2025 – Present</span>
+          </div>
+          <p class="italic">Backend/Full Stack Software Engineer Intern</p>
+          <ul class="list-disc ml-5 mt-2 text-gray-700">
+            <li>Developed and deployed a web-based C# compiler by implementing a Java Spring Boot backend, PostgreSQL data storage, and a Vue.js frontend, containerized with Docker for a standardized and scalable runtime environment</li>
+            <li>Enhanced system safety by integrating secure code-checking logic to prevent dangerous executions during C# compilation and runtime</li>
+            <li>Improved frontend user experience by refining JavaScript/Vue.js components and mending incorrect redirect logic through Vuex state management</li>
+          </ul>
+        </div>
 
-    <!-- American Airlines -->
-    <div class="mb-10 ml-6">
-      <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-2 border border-white"></div>
-      <time class="block mb-1 text-sm text-gray-500">Jun 2024 – Aug 2024</time>
-      <h4 class="text-xl font-semibold" data-en="Software Engineer Intern - American Airlines, Dallas" 
-          data-zh="软件工程师实习生 - 美国航空公司，美国达拉斯">
-        Software Engineer Intern - American Airlines, Dallas
-      </h4>
-      <ul class="list-disc ml-5 mt-2 text-gray-700">
-        <li data-en="Designed and developed a real-time flight data monitoring dashboard with Angular + Spring Boot."
-            data-zh="使用 Angular + Spring Boot 设计并开发实时航班数据监控系统。"></li>
-        <li data-en="Implemented REST APIs to fetch and process large-scale aviation telemetry."
-            data-zh="开发 REST API 以处理大规模航空遥测数据。"></li>
-        <li data-en="Built alerting system for critical flight anomalies, reducing response time by 30%."
-            data-zh="构建关键航班异常报警系统，将响应时间缩短 30%。"></li>
-      </ul>
-    </div>
+        <!-- Zonst Group -->
+        <div class="mb-10 ml-6">
+          <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-2 border border-white"></div>
+          <div class="flex justify-between items-center">
+            <h4 class="text-xl font-semibold">Zonst Group, Nanchang, China</h4>
+            <span class="text-sm text-gray-500">Apr 2025 – May 2025</span>
+          </div>
+          <p class="italic">Back-end Development Intern</p>
+          <ul class="list-disc ml-5 mt-2 text-gray-700">
+            <li>Developed and deployed a Yutian Mahjong Mini Program used by 300+ users, implementing judgment logic for 10+ complex game rules in Go, and resolved over 40 critical runtime errors according to error logs</li>
+            <li>Explored causes of the errors and proposed actionable system design improvements to the game</li>
+          </ul>
+        </div>
 
-    <!-- HSBC -->
-    <div class="mb-10 ml-6">
-      <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-2 border border-white"></div>
-      <time class="block mb-1 text-sm text-gray-500">May 2023 – Aug 2023</time>
-      <h4 class="text-xl font-semibold" data-en="Quantitative Developer Intern - HSBC, Shanghai" 
-          data-zh="量化开发实习生 - 汇丰银行，中国上海">
-        Quantitative Developer Intern - HSBC, Shanghai
-      </h4>
-      <ul class="list-disc ml-5 mt-2 text-gray-700">
-        <li data-en="Built automated backtesting platform for equity trading strategies with Python + Pandas."
-            data-zh="使用 Python + Pandas 搭建股票策略回测平台。"></li>
-        <li data-en="Implemented real-time trade signal analysis and visualization tools."
-            data-zh="实现实时交易信号分析与可视化工具。"></li>
-        <li data-en="Optimized performance by reducing simulation runtime by 40%."
-            data-zh="优化系统性能，将模拟运行时间缩短 40%。"></li>
-      </ul>
-    </div>
+        <!-- Aviage Systems -->
+        <div class="mb-10 ml-6">
+          <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-2 border border-white"></div>
+          <div class="flex justify-between items-center">
+            <h4 class="text-xl font-semibold">Aviage Systems, Shanghai, China</h4>
+            <span class="text-sm text-gray-500">Feb 2025 – Apr 2025</span>
+          </div>
+          <p class="italic">Software Engineering Intern</p>
+          <ul class="list-disc ml-5 mt-2 text-gray-700">
+            <li>Developed advanced Python pipelines to extract and process data from standardized documents, and fine-tuned GPT-2 models to translate high-level requirements into detailed specifications and generate code, streamlining the software development lifecycle</li>
+            <li>Explored and implemented foundational concepts of Large Language Models (LLMs) with PyTorch, gaining practical experience in transformer architectures, embeddings and fine-tuning strategies</li>
+            <li>Engineered automated Python scripts to compare evolving standard documents, systematically detect and record changes, and enable efficient codebase updates with improved traceability and accuracy</li>
+          </ul>
+        </div>
 
-    <!-- Research Assistant -->
-    <div class="mb-10 ml-6">
-      <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-2 border border-white"></div>
-      <time class="block mb-1 text-sm text-gray-500">Sep 2022 – May 2023</time>
-      <h4 class="text-xl font-semibold" data-en="Research Assistant (NLP / Knowledge Graphs) - Shanghai Jiao Tong University"
-          data-zh="研究助理（NLP / 知识图谱）- 上海交通大学">
-        Research Assistant (NLP / Knowledge Graphs) - Shanghai Jiao Tong University
-      </h4>
-      <ul class="list-disc ml-5 mt-2 text-gray-700">
-        <li data-en="Conducted research on natural language processing and knowledge graph embeddings."
-            data-zh="从事自然语言处理与知识图谱嵌入的研究。"></li>
-        <li data-en="Published a paper on entity-relation extraction applied to financial texts."
-            data-zh="发表一篇关于金融文本实体关系抽取的论文。"></li>
-      </ul>
-    </div>
-  </div>
-</section>
+        <!-- Meituan -->
+        <div class="mb-10 ml-6">
+          <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-2 border border-white"></div>
+          <div class="flex justify-between items-center">
+            <h4 class="text-xl font-semibold">Meituan, Shanghai, China</h4>
+            <span class="text-sm text-gray-500">Jul 2024 – Sep 2024</span>
+          </div>
+          <p class="italic">Back-end Development Engineer Intern</p>
+          <ul class="list-disc ml-5 mt-2 text-gray-700">
+            <li>Engineered and optimized over 20 financial services APIs in Java, collaborating with cross-functional teams to resolve critical user-facing issues (e.g., notification failures) and significantly enhance the Meituan app experience for millions of daily active users</li>
+            <li>Integrated APIs into production systems at scale and authored comprehensive technical documentation detailing API parameters and implementation logic to ensure long-term maintainability and cross-team knowledge sharing</li>
+            <li>Designed and implemented internal analysis APIs with Java and SQL to construct an API call network, enabling visualization of API dependencies and reducing visualization time by 50% through automated code analysis and query-based insights</li>
+            <li>Strengthened platform reliability by enhancing unit test suites with JUnit and Mockito, improving test coverage and boosting validation accuracy from 73% to 93.3% for the company’s financial services gateway</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
 
     <!-- Education -->
     <section id="education" class="bg-white py-16 px-6">
       <div class="max-w-5xl mx-auto">
-        <h3 class="text-3xl font-bold mb-12 text-center" data-en="Education" data-zh="教育经历">Education</h3>
+        <h3 id="eduTitle" class="text-3xl font-bold mb-12 text-center"></h3>
         <div class="relative border-l-2 border-indigo-500">
 
           <!-- CMU -->
           <div class="mb-10 ml-6">
             <div class="absolute w-4 h-4 bg-indigo-500 rounded-full -left-2 border border-white"></div>
-            <time class="block mb-1 text-sm text-gray-500">Aug 2025 – Dec 2026</time>
-            <h4 class="text-xl font-semibold" data-en="Carnegie Mellon University - Master of Information Systems Management" 
-                data-zh="卡内基梅隆大学 - 信息系统管理硕士">
-              Carnegie Mellon University - Master of Information Systems Management
-            </h4>
-            <p class="mt-2 text-gray-700" data-en="Specialized in software engineering, distributed systems, and AI applications."
-              data-zh="专注于软件工程、分布式系统与人工智能应用。"></p>
+            <div class="flex justify-between items-center">
+              <h4 class="text-xl font-semibold">Carnegie Mellon University, Pittsburgh, PA</h4>
+              <span class="text-sm text-gray-500">Aug 2025 – Dec 2026</span>
+            </div>
+            <p class="italic">Master of Information Systems Management</p>
           </div>
 
-          <!-- Tongji University -->
+          <!-- Tongji -->
           <div class="mb-10 ml-6">
             <div class="absolute w-4 h-4 bg-indigo-500 rounded-full -left-2 border border-white"></div>
-            <time class="block mb-1 text-sm text-gray-500">Sep 2021 – Jun 2025</time>
-            <h4 class="text-xl font-semibold" data-en="Shanghai Tongji University - Bachelor of Engineering in Computer Science"
-                data-zh="上海同济大学 - 工学学士（计算机科学）">
-              Shanghai Tongji University - Bachelor of Engineering in Computer Science
-            </h4>
-            <p class="mt-2 text-gray-700" data-en="Coursework included Operating Systems, Database Systems, Algorithms, and Compiler Design."
-              data-zh="主修课程包括操作系统、数据库系统、算法与编译原理。"></p>
+            <div class="flex justify-between items-center">
+              <h4 class="text-xl font-semibold">Tongji University, Shanghai, China</h4>
+              <span class="text-sm text-gray-500">Sep 2021 – Jun 2025</span>
+            </div>
+            <p class="italic">Bachelor of Engineering in Computer Science</p>
+            <ul class="list-disc ml-5 mt-2 text-gray-700">
+              <li>Cumulative GPA: 4.64/5.00</li>
+              <li>Advanced Data and Machine Intelligence Systems (ADMIS) Lab: Research adaptation of large-scale AI models and data alignment methods for improved NLP and knowledge graph predictions</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
-
 
     <!-- Contact -->
     <section id="contact" class="bg-gray-900 text-white py-16 px-6">
