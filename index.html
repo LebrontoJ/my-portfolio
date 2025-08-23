@@ -91,7 +91,25 @@
       html2pdf().set(opt).from(element).save();
     }
 
-    window.onload = () => switchLang(); // 页面加载默认英文
+    // 平滑返回顶部
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 显示/隐藏按钮逻辑
+    window.addEventListener("scroll", () => {
+      const btn = document.getElementById("backToTop");
+      if (window.scrollY > 300) {
+        btn.classList.remove("hidden");
+      } else {
+        btn.classList.add("hidden");
+      }
+    });
+
+    window.onload = () => {
+      setTimeout(() => switchLang(), 50);
+    };
+    // 页面加载默认英文
   </script>
 </head>
 <body class="bg-gray-100 text-gray-800 font-sans">
@@ -254,7 +272,7 @@
     <section id="contact" class="bg-gray-900 text-white py-16 px-6">
       <div class="max-w-5xl mx-auto text-center">
         <h3 id="contactTitle" class="text-3xl font-bold mb-6"></h3>
-        <p class="mb-2"><span id="emailLabel"></span>：<a href="mailto:your.email@example.com" class="underline">your.email@example.com</a></p>
+        <p class="mb-2"><span id="emailLabel"></span>：<a href="mailto:taylor96233@gmail.com" class="underline">taylor96233@gmail.com</a></p>
         <p class="mb-2"><span id="linkedinLabel"></span>：<a href="https://www.linkedin.com/in/taylor-ye-17b65937a" class="underline">linkedin.com/in/taylor-ye-17b65937a</a></p>
         <p class="mb-2"><span id="githubLabel"></span>：<a href="https://github.com/LebrontoJ" class="underline">github.com/LebrontoJ</a></p>
       </div>
@@ -266,6 +284,13 @@
     <button id="exportBtn" onclick="exportPDF()" class="px-6 py-3 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700"></button>
   </div>
 
-  <footer class="bg-gray-800 text-gray-400 text-center py-6 text-sm" id="footer"></footer>
+  <footer class="bg-gray-800 text-gray-400 text-center py-6 text-sm" id="footer">
+    <!-- Back to Top Button -->
+    <button id="backToTop" 
+            onclick="scrollToTop()" 
+            class="hidden fixed bottom-8 right-8 bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-700 transition">
+      ⬆
+    </button>
+  </footer>
 </body>
 </html>
