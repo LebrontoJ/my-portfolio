@@ -83,17 +83,17 @@
     }
 
     // 导出 PDF
-    function exportPDF() {
-      const element = document.getElementById("resumeContent");
-      const opt = {
-        margin: 0.5,
-        filename: 'YeZhexuan_Resume.pdf',
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2 },
-        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
-      };
-      html2pdf().set(opt).from(element).save();
-    }
+    // function exportPDF() {
+    //   const element = document.getElementById("resumeContent");
+    //   const opt = {
+    //     margin: 0.5,
+    //     filename: 'YeZhexuan_Resume.pdf',
+    //     image: { type: 'jpeg', quality: 0.98 },
+    //     html2canvas: { scale: 2 },
+    //     jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+    //   };
+    //   html2pdf().set(opt).from(element).save();
+    // }
 
     // 平滑返回顶部
     function scrollToTop() {
@@ -103,6 +103,15 @@
     // 显示/隐藏按钮逻辑
     window.addEventListener("scroll", () => {
       const btn = document.getElementById("backToTop");
+      if (window.scrollY > 300) {
+        btn.classList.remove("hidden");
+      } else {
+        btn.classList.add("hidden");
+      }
+    });
+    
+    window.addEventListener("scroll", () => {
+      const btn = document.getElementById("langSwitch");
       if (window.scrollY > 300) {
         btn.classList.remove("hidden");
       } else {
@@ -314,13 +323,19 @@
     </section>
   </div>
 
-  <!-- Export PDF -->
+  <!-- Export PDF
   <div class="text-center my-6">
     <button id="exportBtn" onclick="exportPDF()" class="px-6 py-3 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700"></button>
-  </div>
+  </div> -->
 
   <footer class="bg-gray-800 text-gray-400 text-center py-6 text-sm" id="footer"></footer>
   
+  <!-- switch language -->
+  <button id="langSwitch" onclick="switchLang()" 
+    class="hidden fixed bottom-20 right-6 bg-gradient-to-r from-pink-500 to-orange-500 text-white w-12 h-12 flex items-center justify-center rounded-full shadow-lg hover:scale-110 transform transition">
+    En/中
+  </button>
+
   <!-- Back to Top Button -->
   <button id="backToTop" onclick="scrollToTop()" 
     class="hidden fixed bottom-6 right-6 bg-gradient-to-r from-indigo-500 to-purple-600 text-white w-12 h-12 flex items-center justify-center rounded-full shadow-lg hover:scale-110 transform transition">
