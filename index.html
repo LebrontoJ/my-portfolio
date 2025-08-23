@@ -106,10 +106,11 @@
       }
     });
 
+    // 页面加载时，默认英文
     window.onload = () => {
-      setTimeout(() => switchLang(), 50);
+      setTimeout(() => switchLang(), 10); // 确保 DOM 渲染完成
+      setTimeout(() => switchLang(), 20); // 再切一次，确保英文覆盖
     };
-    // 页面加载默认英文
   </script>
 </head>
 <body class="bg-gray-100 text-gray-800 font-sans">
@@ -284,13 +285,13 @@
     <button id="exportBtn" onclick="exportPDF()" class="px-6 py-3 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700"></button>
   </div>
 
-  <footer class="bg-gray-800 text-gray-400 text-center py-6 text-sm" id="footer">
-    <!-- Back to Top Button -->
-    <button id="backToTop" 
-            onclick="scrollToTop()" 
-            class="hidden fixed bottom-8 right-8 bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-700 transition">
-      ⬆
-    </button>
-  </footer>
+  <footer class="bg-gray-800 text-gray-400 text-center py-6 text-sm" id="footer"></footer>
+  
+  <!-- Back to Top Button -->
+  <button id="backToTop" 
+    onclick="scrollToTop()" 
+    class="hidden fixed bottom-8 right-8 bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-700 transition">
+    ⬆
+  </button>
 </body>
 </html>
