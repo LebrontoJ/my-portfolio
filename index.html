@@ -18,7 +18,7 @@
         contact: "Contact",
         heroTitle: "Hi, I'm Zhexuan Ye",
         heroDesc: "A Full Stack / Backend Developer passionate about software development, system design, and AI-powered applications. Currently pursuing a Master’s degree at Carnegie Mellon University.",
-        aboutText: "I am a software engineer with strong experience in backend and full-stack development, focusing on building reliable, scalable systems and AI-enabled applications. I have completed internships across financial services, aviation software, AI tooling, and web systems, where I worked on API development, data pipelines, system safety, and large-scale platforms. I am currently seeking a software engineering role where I can contribute to impactful products and innovative teams.",
+        aboutText: "I'm a backend and full-stack software engineer currently pursuing my Master's at Carnegie Mellon University. My internships have spanned very different domains: at Freeleaps I re-architected backend workflows to cut request latency and database load for a live platform; at Aviage Systems I built Python data pipelines and fine-tuned LLMs to automate specification and code generation from avionics documents; and at Meituan I developed financial-services APIs serving millions of daily active users. Outside of work, I enjoy building event-driven systems from the ground up — a Kafka-based movie recommendation pipeline with A/B testing infrastructure for a CMU course project, and EventPulse, a personal Kafka event-processing engine with a pluggable validation layer, Prometheus metrics, and CI-backed testing. I'm looking for a software engineering role at the intersection of backend development and AI applications, where I can build reliable, scalable systems alongside a strong team.",
         skillsLang: "Programming Languages",
         skillsStack: "Tech Stack",
         expTitle: "Work Experience",
@@ -30,7 +30,7 @@
         linkedin: "💼 LinkedIn",
         github: "🐙 GitHub",
         exportBtn: "Export PDF Resume",
-        footer: "© 2025 Zhexuan Ye. All rights reserved."
+        footer: "© 2026 Zhexuan Ye. All rights reserved."
       },
       zh: {
         name:"叶哲轩",
@@ -38,51 +38,68 @@
         skills: "技能",
         experience: "经历",
         education: "教育",
-        contact: "联系我",
+        contact: "联系方式",
         heroTitle: "你好，我是 叶哲轩",
         heroDesc: "一名全栈 / 后端开发者，专注于软件开发与 AI 应用，目前就读于卡耐基梅隆大学。",
-        aboutText: "我是一名软件工程师，拥有后端和全栈开发经验，熟悉分布式系统和大规模 AI 模型的应用。在校期间参与 NLP 和知识图谱相关研究，实习经历涉及金融服务、航空软件、LLM 应用和编译器开发。目前正在寻找一份软件工程师相关职位，希望能在创新型团队中发挥价值。",
+        aboutText: "我是一名后端 / 全栈软件工程师，目前在卡内基梅隆大学攻读信息系统管理硕士。我的实习经历横跨多个领域：在 Freeleaps 重构后端核心链路，显著降低线上平台的请求延迟与数据库负载；在昂际航电搭建 Python 数据流水线并微调大语言模型，实现航电文档规格与代码的自动生成；在美团开发金融服务接口，支撑数百万日活用户的稳定使用。工作之余，我热衷于从零构建事件驱动系统——在 CMU 课程项目中打造了基于 Kafka 的电影推荐流水线与 A/B 实验平台，也独立开发了 EventPulse：一套具备可插拔校验层、Prometheus 指标监控与 CI 测试的 Kafka 事件处理引擎。我期待在后端开发与 AI 应用相融合的方向上持续深耕，与一支优秀的团队一起构建可靠、可扩展的系统。",
         skillsLang: "编程语言",
         skillsStack: "技术栈",
         expTitle: "工作经历",
         eduTitle: "教育经历",
-        projTitle: "研究经历",
-        actTitle: "课外活动经历", 
-        contactTitle: "联系我",
+        projTitle: "项目经历",
+        actTitle: "课外活动经历",
+        contactTitle: "联系方式",
         email: "📧 邮箱",
         linkedin: "💼 领英",
         github: "🐙 GitHub",
         exportBtn: "导出 PDF 简历",
-        footer: "© 2025 叶哲轩. 保留所有权利。"
+        footer: "© 2026 叶哲轩. 保留所有权利。"
       }
     };
 
     let currentLang = "en"; // 默认英文
 
+    // Safely set an element's text only if it exists (avoids null errors
+    // when an element such as the commented-out export button is absent).
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.innerText = value;
+    }
+
     function switchLang() {
       currentLang = currentLang === "en" ? "zh" : "en";
       const t = translations[currentLang];
-      document.getElementById("name").innerText = t.name;
-      document.getElementById("aboutNav").innerText = t.about;
-      document.getElementById("skillsNav").innerText = t.skills;
-      document.getElementById("expNav").innerText = t.experience;
-      document.getElementById("eduNav").innerText = t.education;
-      document.getElementById("contactNav").innerText = t.contact;
-      document.getElementById("heroTitle").innerText = t.heroTitle;
-      document.getElementById("heroDesc").innerText = t.heroDesc;
-      document.getElementById("aboutTitle").innerText = t.about;
-      document.getElementById("aboutText").innerText = t.aboutText;
-      document.getElementById("skillsTitle").innerText = t.skills;
-      document.getElementById("skillsLang").innerText = t.skillsLang;
-      document.getElementById("skillsStack").innerText = t.skillsStack;
-      document.getElementById("expTitle").innerText = t.expTitle;
-      document.getElementById("eduTitle").innerText = t.eduTitle;
-      document.getElementById("contactTitle").innerText = t.contactTitle;
-      document.getElementById("emailLabel").innerText = t.email;
-      document.getElementById("linkedinLabel").innerText = t.linkedin;
-      document.getElementById("githubLabel").innerText = t.github;
-      document.getElementById("exportBtn").innerText = t.exportBtn;
-      document.getElementById("footer").innerText = t.footer;
+      setText("name", t.name);
+      setText("aboutNav", t.about);
+      setText("skillsNav", t.skills);
+      setText("expNav", t.experience);
+      setText("eduNav", t.education);
+      setText("contactNav", t.contact);
+      setText("heroTitle", t.heroTitle);
+      setText("heroDesc", t.heroDesc);
+      setText("aboutTitle", t.about);
+      setText("aboutText", t.aboutText);
+      setText("skillsTitle", t.skills);
+      setText("skillsLang", t.skillsLang);
+      setText("skillsStack", t.skillsStack);
+      setText("expTitle", t.expTitle);
+      setText("eduTitle", t.eduTitle);
+      setText("projTitle", t.projTitle);
+      setText("actTitle", t.actTitle);
+      setText("contactTitle", t.contactTitle);
+      setText("emailLabel", t.email);
+      setText("linkedinLabel", t.linkedin);
+      setText("githubLabel", t.github);
+      setText("exportBtn", t.exportBtn);
+      setText("footer", t.footer);
+
+      // Translate any element carrying data-en / data-zh (experience,
+      // education, projects, activities content, and sidebar links).
+      const attr = currentLang === "zh" ? "data-zh" : "data-en";
+      document.querySelectorAll("[data-en]").forEach(el => {
+        const val = el.getAttribute(attr);
+        if (val !== null) el.innerHTML = val;
+      });
     }
 
     // 导出 PDF
@@ -97,6 +114,20 @@
     //   };
     //   html2pdf().set(opt).from(element).save();
     // }
+
+    // 可收起/展开的左侧导航栏
+    function toggleSidebar() {
+      const sb = document.getElementById("sidebar");
+      const btn = document.getElementById("sidebarToggle");
+      const isOpen = !sb.classList.contains("-translate-x-full");
+      if (isOpen) {
+        sb.classList.add("-translate-x-full");
+        btn.style.display = "flex";
+      } else {
+        sb.classList.remove("-translate-x-full");
+        btn.style.display = "none";
+      }
+    }
 
     // 平滑返回顶部
     function scrollToTop() {
@@ -130,6 +161,27 @@
   </script>
 </head>
 <body class="bg-gray-100 text-gray-800 font-sans">
+  <!-- Collapsible Left Sidebar Nav -->
+  <button id="sidebarToggle" onclick="toggleSidebar()"
+    class="fixed top-24 left-4 z-40 bg-blue-600 text-white w-10 h-10 flex items-center justify-center rounded-lg shadow-lg hover:bg-blue-700 transition">
+    ☰
+  </button>
+  <aside id="sidebar"
+    class="fixed top-0 left-0 h-full w-60 bg-white shadow-2xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out">
+    <div class="flex items-center justify-between p-5 border-b">
+      <span class="text-lg font-bold" data-en="Navigation" data-zh="导航"></span>
+      <button onclick="toggleSidebar()" class="text-gray-500 hover:text-gray-800 text-2xl leading-none">&times;</button>
+    </div>
+    <nav class="flex flex-col p-5 space-y-4 text-gray-700">
+      <a onclick="toggleSidebar()" href="#about" class="hover:text-blue-500" data-en="About Me" data-zh="关于我"></a>
+      <a onclick="toggleSidebar()" href="#skills" class="hover:text-blue-500" data-en="Skills" data-zh="技能"></a>
+      <a onclick="toggleSidebar()" href="#experience" class="hover:text-blue-500" data-en="Experience" data-zh="经历"></a>
+      <a onclick="toggleSidebar()" href="#projects" class="hover:text-blue-500" data-en="Projects" data-zh="项目"></a>
+      <a onclick="toggleSidebar()" href="#education" class="hover:text-blue-500" data-en="Education" data-zh="教育"></a>
+      <a onclick="toggleSidebar()" href="#contact" class="hover:text-blue-500" data-en="Contact" data-zh="联系方式"></a>
+    </nav>
+  </aside>
+
   <!-- Header -->
   <header class="bg-white shadow p-6">
     <div class="max-w-5xl mx-auto flex items-center justify-between">
@@ -172,14 +224,26 @@
     <section id="skills" class="bg-white py-16 px-6">
       <div class="max-w-5xl mx-auto">
         <h3 id="skillsTitle" class="text-3xl font-bold mb-6"></h3>
-        <h4 id="skillsLang" class="text-xl font-semibold mb-3"></h4>
-        <p class="mb-6">
-          Java | C++ | JavaScript | SQL | Python | C | HTML | Verilog | GoLang | Swift | Objective-C | Kotlin | Git
-        </p>
-        <h4 id="skillsStack" class="text-xl font-semibold mb-3"></h4>
-        <p>
-          React.js | Angular.js | Vue.js | Java Spring Boot | AWS | Linux | MySQL | MongoDB | Firebase | Docker
-        </p>
+
+        <div class="mb-4">
+          <h4 data-en="Programming Languages" data-zh="编程语言" class="text-xl font-semibold mb-1"></h4>
+          <p>Java | Python | C++ | C | SQL | JavaScript | Go</p>
+        </div>
+
+        <div class="mb-4">
+          <h4 data-en="Cloud &amp; DevOps" data-zh="云与运维" class="text-xl font-semibold mb-1"></h4>
+          <p>AWS | Azure | Docker | CI/CD | Git | Linux</p>
+        </div>
+
+        <div class="mb-4">
+          <h4 data-en="Backend" data-zh="后端" class="text-xl font-semibold mb-1"></h4>
+          <p>Apache Kafka | Spring Boot | FastAPI | MongoDB | Prometheus | Grafana</p>
+        </div>
+
+        <div class="mb-4">
+          <h4 data-en="Frontend" data-zh="前端" class="text-xl font-semibold mb-1"></h4>
+          <p>React.js | Vue.js | TypeScript | HTML/CSS</p>
+        </div>
       </div>
     </section>
 
@@ -189,18 +253,34 @@
       <h3 id="expTitle" class="text-3xl font-bold mb-12 text-center"></h3>
       <div class="relative border-l-2 border-blue-500">
 
+        <!-- Freeleaps -->
+        <div class="mb-10 ml-6">
+          <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-2 border border-white"></div>
+          <div class="flex justify-between items-center">
+            <h4 class="text-xl font-semibold" data-en="Freeleaps, Inc., Bellevue, WA (Remote)" data-zh="Freeleaps, Inc.，贝尔维尤，华盛顿州，美国（远程）"></h4>
+            <span class="text-sm text-gray-500" data-en="Jul 2026 – Aug 2026" data-zh="2026/07 – 2026/08"></span>
+          </div>
+          <p class="italic" data-en="Software Engineer Summer Intern" data-zh="软件工程师暑期实习生"></p>
+          <ul class="list-disc ml-5 mt-2 text-gray-700">
+            <li data-en="Re-architected backend workflows for 300+ platform users—parallelizing dual Azure OpenAI calls and decoupling chat notifications into an async message queue—cutting issue-submission latency 37.5% (4s to 2.5s), and reduced database load 75% by lazy-loading PRD data to collapse Quote-loading queries from 4 to 1" data-zh="面向 300+ 平台用户重构后端核心链路，并行化双路 Azure OpenAI 调用、将聊天通知解耦至异步消息队列，将工单提交延迟降低 37.5%（4 秒 → 2.5 秒）；按需懒加载 PRD 数据，将报价加载的数据库查询由 4 次减至 1 次，查询量下降 75%"></li>
+            <li data-en="Shipped a one-click CloudDrive file-sharing feature in Vue.js and TypeScript using self-contained share links with an embedded document ID and HMAC-SHA256 signature; non-owner access deduplicates via source_doc_id to avoid physical file copies and cut storage overhead" data-zh="基于 Vue.js 与 TypeScript 为云盘设计并落地一键式文件共享功能，采用内嵌文档 ID 与 HMAC-SHA256 签名的自包含分享链接；非所有者访问时通过 source_doc_id 去重、复用原始文件而不物理拷贝，在提升协作分享体验的同时控制存储开销"></li>
+            <li data-en="Streamlined the admin portal by auditing 22 subpages, separating metrics monitoring from management operations and merging redundant pages, reducing top-level navigation items from 22 to 17 (~23%)" data-zh="独立开展管理后台信息架构审查，逐一梳理 22 个后台子页面，拆分指标监控与管理操作界面、合并冗余页面，将顶部导航项由 22 项精简至 17 项（约 23%），提升后台可用性"></li>
+            <li data-en="Resolved 32 production issues with zero quality regressions across issue management, chat, and collaboration modules through iterative Agile sprints" data-zh="累计修复 32 个线上问题且零质量回退，定位并解决处理人显示异常、协作者邀请无限重试等根因问题，通过敏捷迭代持续提升工单管理、聊天与协作模块的稳定性"></li>
+          </ul>
+        </div>
+
         <!-- Innovation AI -->
         <div class="mb-10 ml-6">
           <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-2 border border-white"></div>
           <div class="flex justify-between items-center">
-            <h4 class="text-xl font-semibold">Innovation AI, San Jose, CA</h4>
-            <span class="text-sm text-gray-500">Jul 2025 – Aug 2025</span>
+            <h4 class="text-xl font-semibold" data-en="Innovation AI, San Jose, CA" data-zh="Innovation AI，圣何塞，加利福尼亚州，美国"></h4>
+            <span class="text-sm text-gray-500" data-en="Jul 2025 – Aug 2025" data-zh="2025/07 – 2025/08"></span>
           </div>
-          <p class="italic">Backend/Full Stack Software Engineer Intern</p>
+          <p class="italic" data-en="Backend/Full Stack Software Engineer Intern" data-zh="后端 / 全栈软件工程师实习生"></p>
           <ul class="list-disc ml-5 mt-2 text-gray-700">
-            <li>Engineered a web-based C# compiler with a Java Spring Boot backend, PostgreSQL data storage, and a Vue.js frontend; containerized the system with Docker for standardized runtime environments</li>
-            <li>Integrated secure code-checking logic to prevent dangerous executions during C# compilation and runtime</li>
-            <li>Refined Vue.js components and resolved incorrect redirect logic through Vuex state management to improve user experience</li>
+            <li data-en="Engineered a web-based C# compiler with a Java Spring Boot backend, PostgreSQL storage, and a Vue.js frontend, containerized with Docker for consistent, reproducible runtime environments" data-zh="使用 Java Spring Boot 后端、PostgreSQL 存储与 Vue.js 前端开发基于 Web 的 C# 编译器，并通过 Docker 容器化以提供一致、可复现的运行环境"></li>
+            <li data-en="Integrated secure code-checking logic to prevent dangerous executions during C# compilation and runtime" data-zh="集成安全代码检查逻辑，防止 C# 编译与运行过程中执行危险操作"></li>
+            <li data-en="Refined Vue.js components and resolved faulty redirect logic through Vuex state management, improving the overall user experience" data-zh="优化 Vue.js 组件，并通过 Vuex 状态管理修复错误的跳转逻辑，提升整体用户体验"></li>
           </ul>
         </div>
 
@@ -208,13 +288,13 @@
         <div class="mb-10 ml-6">
           <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-2 border border-white"></div>
           <div class="flex justify-between items-center">
-            <h4 class="text-xl font-semibold">Zonst Group, Nanchang, China</h4>
-            <span class="text-sm text-gray-500">Apr 2025 – May 2025</span>
+            <h4 class="text-xl font-semibold" data-en="Zonst Group, Nanchang, China" data-zh="Zonst Group，南昌，中国"></h4>
+            <span class="text-sm text-gray-500" data-en="Apr 2025 – May 2025" data-zh="2025/04 – 2025/05"></span>
           </div>
-          <p class="italic">Back-end Development Intern</p>
+          <p class="italic" data-en="Back-end Development Intern" data-zh="后端开发实习生"></p>
           <ul class="list-disc ml-5 mt-2 text-gray-700">
-            <li>Developed and launched a Yutian Mahjong Mini Program serving 300+ active users, implementing 10+ complex game rules in Go</li>
-            <li>Investigated causes of 40+ runtime errors and proposed actionable system design improvements</li>
+            <li data-en="Developed and launched a Yutian Mahjong mini-program serving 300+ active users, implementing 10+ complex game rules in Go" data-zh="开发并上线『雨田麻将』小程序，服务 300+ 活跃用户，使用 Go 实现 10+ 项复杂游戏规则"></li>
+            <li data-en="Diagnosed the root causes of 40+ runtime errors and proposed actionable system-design improvements to strengthen stability" data-zh="定位 40+ 个运行时错误的根本原因，并提出切实可行的系统设计改进以增强稳定性"></li>
           </ul>
         </div>
 
@@ -222,14 +302,14 @@
         <div class="mb-10 ml-6">
           <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-2 border border-white"></div>
           <div class="flex justify-between items-center">
-            <h4 class="text-xl font-semibold">Aviage Systems, Shanghai, China</h4>
-            <span class="text-sm text-gray-500">Feb 2025 – Apr 2025</span>
+            <h4 class="text-xl font-semibold" data-en="Aviage Systems, Shanghai, China" data-zh="昂际航电，上海，中国"></h4>
+            <span class="text-sm text-gray-500" data-en="Feb 2025 – Apr 2025" data-zh="2025/02 – 2025/04"></span>
           </div>
-          <p class="italic">Software Engineering Intern</p>
+          <p class="italic" data-en="Software Engineering Intern" data-zh="实习软件工程师"></p>
           <ul class="list-disc ml-5 mt-2 text-gray-700">
-            <li>Built Python pipelines to extract and process data from standardized documents</li>
-            <li>Led the fine-tuning of GPT-2 models to translate high-level requirements into detailed specifications and generate code, streamlining the software development lifecycle</li>
-            <li>Devised automated Python scripts to compare evolving standard documents, systematically detect and record changes, and enable efficient codebase updates with improved traceability and accuracy</li>
+            <li data-en="Built Python pipelines to batch-parse and extract structured fields from standardized avionics technical documents containing 300+ functions, compressing full-document extraction from manual effort to under 5 minutes and providing standardized input for downstream specification and code generation" data-zh="针对航空电子标准化技术文档构建 Python 自动化数据流水线，实现单份涵盖 300+ 函数的文档的批量解析、字段抽取与结构化处理，将原本依赖人工整理的流程压缩至 5 分钟内完成全文提取，为后续规格与代码生成提供标准化数据输入"></li>
+            <li data-en="Fine-tuned GPT-2 models on the extracted requirement-specification data to translate high-level requirements into detailed specifications and code, producing each specification-and-code pair in under 30 seconds and accelerating first drafts" data-zh="基于抽取所得的需求—规格数据微调 GPT-2 模型，实现从高层级需求到详细规格说明及对应代码的自动生成，单组规格与代码生成耗时控制在 30 秒以内，辅助工程师快速产出初稿并有效压缩软件开发周期"></li>
+            <li data-en="Built automated Python scripts to diff evolving standard documents, detecting and recording changes across ~40-line function definitions in under 1 second each versus ~3 minutes manually (~99% reduction), enabling codebase updates with full traceability" data-zh="开发自动化比对脚本，对动态更新的标准文档进行版本级差异检测，将约 40 行函数级定义的单次比对耗时由人工约 3 分钟降至 1 秒以内（提效约 99%），并系统化记录每次变更，显著提升代码库更新的可溯源性与准确性"></li>
           </ul>
         </div>
 
@@ -237,15 +317,15 @@
         <div class="mb-10 ml-6">
           <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-2 border border-white"></div>
           <div class="flex justify-between items-center">
-            <h4 class="text-xl font-semibold">Meituan, Shanghai, China</h4>
-            <span class="text-sm text-gray-500">Jul 2024 – Sep 2024</span>
+            <h4 class="text-xl font-semibold" data-en="Meituan, Shanghai, China" data-zh="美团，上海，中国"></h4>
+            <span class="text-sm text-gray-500" data-en="Jul 2024 – Sep 2024" data-zh="2024/07 – 2024/09"></span>
           </div>
-          <p class="italic">Back-end Development Engineer Intern</p>
+          <p class="italic" data-en="Back-end Development Engineer Intern" data-zh="后端开发工程师实习生"></p>
           <ul class="list-disc ml-5 mt-2 text-gray-700">
-            <li>Created 20+ financial services APIs in Java, collaborating with cross-functional teams to resolve critical issues and significantly optimize the Meituan app experience for millions of daily active users</li>
-            <li>Authored comprehensive technical documentation detailing API parameters and implementation logic to ensure long-term maintainability and cross-team knowledge sharing</li>
-            <li>Designed internal analysis APIs with Java and SQL to construct an API call network, enabling visualization of dependencies and reducing visualization time by 50%</li>
-            <li>Enhanced unit test suites with JUnit and Mockito, improving test coverage and boosting validation accuracy from 73% to 93.3%</li>
+            <li data-en="Independently developed 20+ financial-services APIs in Java covering core payment and billing scenarios for millions of daily active users, collaborating with frontend and QA teams on integration testing and fixing critical production issues such as silent failures in the Yuefu monthly-payment service" data-zh="使用 Java 独立开发 20+ 个金融服务应用接口，覆盖支付与账务等核心场景并与前端、测试等跨职能团队协作完成联调，定位并修复『月付』服务中因用户资料字段缺失导致的静默失败等关键线上问题，保障数百万日活用户的稳定使用"></li>
+            <li data-en="Authored 20+ standardized API documents covering parameters, error handling, and implementation logic, serving as the unified reference for cross-team handoffs and integration testing" data-zh="为所开发的接口编写 20+ 份标准化 API 技术文档，系统阐明接口参数、异常处理与实现逻辑，作为跨团队交接与联调的统一参考，降低沟通成本并提升系统的长期可维护性"></li>
+            <li data-en="Designed internal analysis APIs with Java and SQL to parse call relationships and build a visualized API call-dependency network, cutting dependency-analysis time by 50%" data-zh="使用 Java 与 SQL 设计并搭建内部 API 依赖分析系统，自动解析接口间调用关系并构建可视化调用关系网络图，将 API 依赖分析耗时缩短 50%，帮助团队快速评估改动的影响范围"></li>
+            <li data-en="Overhauled unit test suites with JUnit and Mockito, expanding coverage across critical payment-processing paths and boosting validation accuracy from 73% to 93.3%" data-zh="基于 JUnit 与 Mockito 重构金融服务网关的单元测试体系，针对关键支付处理链路补全用例、扩展覆盖场景，将网关校验准确率由 73% 提升至 93.3%，增强核心交易链路的可靠性"></li>
           </ul>
         </div>
       </div>
@@ -262,12 +342,13 @@
           <div class="mb-10 ml-6">
             <div class="absolute w-4 h-4 bg-indigo-500 rounded-full -left-2 border border-white"></div>
             <div class="flex justify-between items-center">
-              <h4 class="text-xl font-semibold">Carnegie Mellon University, Pittsburgh, PA</h4>
-              <span class="text-sm text-gray-500">Aug 2025 – Dec 2026</span>
+              <h4 class="text-xl font-semibold" data-en="Carnegie Mellon University, Pittsburgh, PA" data-zh="卡内基梅隆大学，匹兹堡，宾夕法尼亚州，美国"></h4>
+              <span class="text-sm text-gray-500" data-en="Aug 2025 – Dec 2026" data-zh="2025/08 – 2026/12"></span>
             </div>
-            <p class="italic">Master of Information Systems Management</p>
+            <p class="italic" data-en="Master of Information Systems Management" data-zh="信息系统管理硕士"></p>
             <ul class="list-disc ml-5 mt-2 text-gray-700">
-              <li>Cumulative GPA: 3.96/4.00</li>
+              <li data-en="Cumulative GPA: 3.87/4.00" data-zh="累计平均绩点：3.87 / 4.00"></li>
+              <li data-en="Relevant Coursework: Software Development, Distributed Systems, Machine Learning Applications" data-zh="课程方向：软件开发、分布式系统、机器学习应用、数据工程"></li>
             </ul>
           </div>
 
@@ -275,13 +356,13 @@
           <div class="mb-10 ml-6">
             <div class="absolute w-4 h-4 bg-indigo-500 rounded-full -left-2 border border-white"></div>
             <div class="flex justify-between items-center">
-              <h4 class="text-xl font-semibold">Tongji University, Shanghai, China</h4>
-              <span class="text-sm text-gray-500">Sep 2021 – Jun 2025</span>
+              <h4 class="text-xl font-semibold" data-en="Tongji University, Shanghai, China" data-zh="同济大学，上海，中国"></h4>
+              <span class="text-sm text-gray-500" data-en="Sep 2021 – Jun 2025" data-zh="2021/09 – 2025/06"></span>
             </div>
-            <p class="italic">Bachelor of Engineering in Computer Science</p>
+            <p class="italic" data-en="Bachelor of Engineering in Computer Science and Technology" data-zh="计算机科学与技术工程学士"></p>
             <ul class="list-disc ml-5 mt-2 text-gray-700">
-              <li>Cumulative GPA: 4.64/5.00</li>
-              <li>Advanced Data and Machine Intelligence Systems (ADMIS) Lab: Research adaptation of large-scale AI models and data alignment methods for improved NLP and knowledge graph predictions</li>
+              <li data-en="Cumulative GPA: 4.64/5.00" data-zh="累计平均绩点：4.64 / 5.00"></li>
+              <li data-en="Advanced Data and Machine Intelligence Systems (ADMIS) Lab: researched large language model adaptation and data alignment to improve prediction accuracy for missing entities in sparse knowledge-graph scenarios" data-zh="参与先进数据与机器智能系统（ADMIS）实验室研究，聚焦大语言模型的适应性与数据对齐，致力于提升稀疏知识图谱场景下缺失实体的预测准确率"></li>
             </ul>
           </div>
         </div>
@@ -292,13 +373,34 @@
     <section id="projects" class="bg-gray-50 py-16 px-6">
       <div class="max-w-5xl mx-auto">
         <h3 id="projTitle" class="text-3xl font-bold mb-12 text-center">Projects</h3>
-        <div class="border-l-4 border-indigo-600 pl-6 space-y-2">
-          <p><strong>National Innovation and Entrepreneurship Program for University Student</strong> — Shanghai, China</p>
-          <p>Researcher &nbsp;&nbsp;&nbsp;&nbsp; Mar 2023 – Mar 2024</p>
+
+        <div class="border-l-4 border-indigo-600 pl-6 space-y-2 mb-10">
+          <p data-en="<strong>Movie Recommendation System</strong> — CMU ML in Production, Pittsburgh, PA" data-zh="<strong>电影推荐系统</strong> — CMU ML in Production 课程项目，匹兹堡，宾夕法尼亚州，美国"></p>
+          <p data-en="Group Member &nbsp;&nbsp;&nbsp;&nbsp; Jan 2026 – May 2026" data-zh="项目成员 &nbsp;&nbsp;&nbsp;&nbsp; 2026/01 – 2026/05"></p>
           <ul class="list-disc pl-6">
-            <li>Organized and labeled images from port cameras using LabelImg, creating a proprietary dataset of 1500+ images for model training</li>
-            <li>Generated license plates and synthesized truck images using Python to enhance the dataset</li>
-            <li>Trained and deployed a YOLO v5 model with Nezha Technology for port operations, achieving over 95% accuracy</li>
+            <li data-en="Built an end-to-end Kafka-to-SQLite pipeline processing three real-time log streams (watch, rate, recommendation) with offset-based checkpointing and multiple backfill modes; enriched records via TMDB and user-profile API lookups with caching, and resolved recurring data-quality issues backed by dedicated unit tests" data-zh="构建 Kafka 到 SQLite 的端到端数据流水线，处理观看、评分、推荐三路实时日志流，从零实现基于偏移量检查点、支持多种回填模式的 Kafka 消费者，结合 TMDB 与用户画像 API 查询并引入缓存消除重复调用以丰富数据，同时以专门单元测试修复无效时间戳、异常 ID、日志格式不一致等数据质量问题"></li>
+            <li data-en="Designed A/B testing infrastructure with a sticky-bucketing experiment model tracking variant, latency, license cost, cache-hit, and fallback rate, plus an analysis notebook running statistical tests to inform model-cost-versus-user-experience decisions" data-zh="设计并搭建 A/B 实验基础设施，构建固定分桶的实验数据模型，覆盖分组分配、运行生命周期及每次请求的变体、延迟、授权成本、缓存命中与降级率追踪，并通过分析笔记本对对照组与实验组执行统计显著性检验，量化模型成本与用户体验之间的取舍以支撑数据驱动决策"></li>
+            <li data-en="Eliminated bottlenecks and lock contention under concurrent load by parallelizing consumption across partitions, batching writes with exponential-backoff retries (zero data loss), and splitting read- and write-heavy tables into separate databases" data-zh="按分区并行化 Kafka 消费，以批量写入替代逐条提交并引入指数退避重试保障故障时零数据丢失，将读写密集的表拆分至独立数据库并错峰调度 CronJob，消除并发负载下的流水线瓶颈与数据库锁竞争"></li>
+          </ul>
+        </div>
+
+        <div class="border-l-4 border-indigo-600 pl-6 space-y-2 mb-10">
+          <p data-en="<strong>EventPulse</strong> — Personal Project, Pittsburgh, PA" data-zh="<strong>EventPulse</strong> — 个人项目，匹兹堡，宾夕法尼亚州，美国"></p>
+          <p data-en="Independent Developer &nbsp;&nbsp;&nbsp;&nbsp; Jun 2026 – Present" data-zh="独立开发者 &nbsp;&nbsp;&nbsp;&nbsp; 2026/06 – 至今"></p>
+          <ul class="list-disc pl-6">
+            <li data-en="Architected an end-to-end Kafka event-processing pipeline in Java with a configurable thread pool and pipe-delimited parser, committing batch offsets only after concurrent task completion to prevent data loss on failure" data-zh="使用 Java 设计端到端的 Kafka 事件处理流水线，构建带可配置线程池与竖线分隔解析器的生产者—消费者系统，将数据摄取与处理解耦，仅在并发任务全部完成后提交批次偏移量，避免消费者故障时的数据丢失"></li>
+            <li data-en="Built a pluggable, hot-reloadable validation engine enforcing request-type, required-field, numeric-range, and string-length rules from YAML/JSON config across 5 request types, with structured error classification to isolate root causes without crashing the consumer" data-zh="构建可插拔、可热加载的校验引擎，基于 YAML/JSON 配置对 5 种请求类型实施请求类型、必填字段、数值范围与字符串长度校验，并将失败结构化归类为解析、校验、配置与运行时四类，在不中断消费者的前提下隔离根因"></li>
+            <li data-en="Instrumented the pipeline with Prometheus metrics via an embedded HTTP exporter and authored 59 unit tests across the parser, validator, thread pool, and Kafka producer/consumer, wired into a GitHub Actions CI workflow" data-zh="经内嵌 HTTP exporter 暴露请求吞吐、延迟与线程池等 Prometheus 指标以实现流水线可观测性，并针对解析器、校验器、线程池及 Kafka 生产者—消费者编写 59 个单元测试、接入 GitHub Actions CI 流水线"></li>
+          </ul>
+        </div>
+
+        <div class="border-l-4 border-indigo-600 pl-6 space-y-2">
+          <p data-en="<strong>National Innovation and Entrepreneurship Program for University Student</strong> — Shanghai, China" data-zh="<strong>大学生创新创业训练计划项目</strong> — 上海，中国"></p>
+          <p data-en="Researcher &nbsp;&nbsp;&nbsp;&nbsp; Mar 2023 – Mar 2024" data-zh="研究员 &nbsp;&nbsp;&nbsp;&nbsp; 2023/03 – 2024/03"></p>
+          <ul class="list-disc pl-6">
+            <li data-en="Organized and labeled images from port cameras using LabelImg, creating a proprietary dataset of 1500+ images for model training" data-zh="使用 LabelImg 对港口摄像头图像进行整理与标注，构建 1500+ 张图像的自有数据集用于模型训练"></li>
+            <li data-en="Generated license plates and synthesized truck images using Python to enhance the dataset" data-zh="使用 Python 生成车牌并合成卡车图像以扩充数据集"></li>
+            <li data-en="Trained and deployed a YOLO v5 model with Nezha Technology for port operations, achieving over 95% accuracy" data-zh="与哪吒科技合作训练并部署 YOLO v5 模型用于港口作业，准确率超过 95%"></li>
           </ul>
         </div>
       </div>
@@ -309,10 +411,10 @@
       <div class="max-w-5xl mx-auto">
         <h3 id="actTitle" class="text-3xl font-bold mb-12 text-center">Extracurricular Activities</h3>
         <div class="border-l-4 border-indigo-600 pl-6 space-y-2">
-          <p><strong>Tongji University</strong> — Shanghai, China</p>
-          <p>Captain, Ping Pong Team &nbsp;&nbsp;&nbsp;&nbsp; Sept 2022 - Mar 2025</p>
+          <p data-en="<strong>Tongji University</strong> — Shanghai, China" data-zh="<strong>同济大学</strong> — 上海，中国"></p>
+          <p data-en="Captain, Ping Pong Team &nbsp;&nbsp;&nbsp;&nbsp; Sept 2022 - Mar 2025" data-zh="乒乓球队队长 &nbsp;&nbsp;&nbsp;&nbsp; 2022/09 – 2025/03"></p>
           <ul class="list-disc pl-6">
-            <li>Won Bronze medal in men’s doubles competition in the 2024 Shanghai Student Games, best in school history</li>
+            <li data-en="Won Bronze medal in men’s doubles competition in the 2024 Shanghai Student Games, best in school history" data-zh="在 2024 年上海市学生运动会男子双打比赛中获得铜牌，创校史最好成绩"></li>
           </ul>
         </div>
       </div>
@@ -323,7 +425,7 @@
       <div class="max-w-5xl mx-auto text-center">
         <h3 id="contactTitle" class="text-3xl font-bold mb-6"></h3>
         <p class="mb-2"><span id="emailLabel"></span>：<a href="mailto:taylor96233@gmail.com" class="underline">taylor96233@gmail.com</a></p>
-        <p class="mb-2"><span id="linkedinLabel"></span>：<a href="https://www.linkedin.com/in/taylor-ye-17b65937a" class="underline">linkedin.com/in/taylor-ye-17b65937a</a></p>
+        <p class="mb-2"><span id="linkedinLabel"></span>：<a href="https://www.linkedin.com/in/taylorye/" class="underline">linkedin.com/in/taylorye</a></p>
         <p class="mb-2"><span id="githubLabel"></span>：<a href="https://github.com/LebrontoJ" class="underline">github.com/LebrontoJ</a></p>
       </div>
     </section>
